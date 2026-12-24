@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flamboyant Creative Studio | Sight.Sound.Story — AI Ads, Short Films & Music</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        fcs: {
+                            purple: '#7C3AED',
+                            purpleDark: '#5B21B6',
+                            turquoise: '#06B6D4',
+                            teal: '#14B8A6',
+                            peach: '#FDBA74',
+                            coral: '#FB7185',
+                            red: '#EF4444',
+                            green: '#10B981',
+                            blue: '#3B82F6',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2.5s infinite',
+                        'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+                        'page-enter': 'pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.94', transform: 'scale(1.02)' },
+                        },
+                        pageEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FCFAFF;
+            color: #1E1B4B;
+            overflow-x: hidden;
+        }
+        .text-gradient-vibrant {
+            background: linear-gradient(120deg, #7C3AED, #EF4444, #F97316, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-mesh-light {
+            background-image:
+                radial-gradient(at 8% 12%, rgba(6, 182, 212, 0.16) 0px, transparent 45%),
+                radial-gradient(at 92% 8%, rgba(253, 186, 116, 0.28) 0px, transparent 45%),
+                radial-gradient(at 80% 80%, rgba(124, 58, 237, 0.14) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(16, 185, 129, 0.14) 0px, transparent 45%),
+                radial-gradient(at 50% 45%, rgba(59, 130, 246, 0.10) 0px, transparent 50%);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .card-hover {
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 40px -14px rgba(124, 58, 237, 0.18);
+        }
+        .nav-link.active {
+            color: #7C3AED;
+            background: rgba(124, 58, 237, 0.08);
+        }
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+            animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .modal-backdrop {
+            background: rgba(30, 27, 75, 0.58);
+            backdrop-filter: blur(6px);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.32s ease, padding 0.32s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 260px;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-fcs-purple selection:text-white flex flex-col min-h-screen">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-purple-100/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <img src="FCSLogo_signature_HD.png" alt="Flamboyant Creative Studio Logo" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="leading-tight">
+                        <span class="block font-display font-extrabold text-xl tracking-tight text-slate-900">Flamboyant</span>
+                        <span class="block text-[10px] font-bold tracking-[0.18em] text-fcs-purple uppercase">Sight.Sound.Story</span>
+                        <span class="hidden sm:block text-[8px] font-semibold tracking-[0.2em] text-slate-500 uppercase">ADS &bull; SHORT FILMS &bull; MUSIC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links (Visible at md: and up) -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-sm font-semibold text-slate-700" aria-label="Main Navigation">
+                    <a href="#home" data-route="home" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">Home</a>
+                    <a href="#work" data-route="work" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">Work</a>
+                    <a href="#services" data-route="services" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">Services</a>
+                    <a href="#pricing" data-route="pricing" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">Pricing</a>
+                    <a href="#about" data-route="about" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">About</a>
+                    <a href="#contact" data-route="contact" class="nav-link px-3 lg:px-3.5 py-2 rounded-full hover:text-fcs-purple hover:bg-purple-50 transition-all">Contact</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#pricing" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-fcs-purple via-fcs-coral to-amber-500 shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.03] transition-all">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Get 25% Offer</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-purple-50 focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-purple-100 bg-white/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            <a href="#home" data-route="home" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">Home</a>
+            <a href="#work" data-route="work" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">Work / Portfolio</a>
+            <a href="#services" data-route="services" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">Services &amp; Process</a>
+            <a href="#pricing" data-route="pricing" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">Pricing &amp; Packages</a>
+            <a href="#about" data-route="about" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">About</a>
+            <a href="#contact" data-route="contact" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-fcs-purple">Contact</a>
+            <a href="#contact" onclick="preselectPackage('Flare (Recommended)')" class="mt-3 block text-center px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-fcs-purple via-fcs-coral to-amber-500 shadow-md">
+                Book a Discovery Call
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN ROUTER OUTLET -->
+    <main class="flex-1">
+
+        <!-- =========================================
+             PAGE 1: HOME (#home)
+             ========================================= -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative bg-mesh-light pt-12 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+                <div class="hidden lg:block absolute top-14 left-10 w-24 h-24 rounded-3xl bg-gradient-to-br from-fcs-turquoise/40 to-fcs-blue/30 blur-xl animate-float"></div>
+                <div class="hidden lg:block absolute bottom-10 right-12 w-32 h-32 rounded-full bg-gradient-to-br from-fcs-peach/50 to-fcs-coral/30 blur-xl animate-float-delayed"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-purple-200/80 shadow-sm mb-6 animate-pulse-soft">
+                            <span class="flex h-2.5 w-2.5 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-fcs-turquoise opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-fcs-turquoise"></span>
+                            </span>
+                            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-800">
+                                Sight.Sound.Story &mdash; <span class="text-fcs-purple">ADS</span> &bull; <span class="text-fcs-coral">SHORT FILMS</span> &bull; <span class="text-fcs-teal">MUSIC</span>
+                            </span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.12] mb-6">
+                            Cinema-Grade <span class="text-gradient-vibrant">AI Filmmaking</span> &amp; Original Music Production
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-9">
+                            Bengaluru’s AI-only creative powerhouse turning D2C and global brand briefs into scroll-stopping commercial ads, short films, and bespoke sonic identities—delivered in <strong class="text-slate-900">48–72 hours</strong>.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                            <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-bold text-white bg-gradient-to-r from-fcs-purple via-fuchsia-500 to-fcs-coral shadow-xl shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-play"></i>
+                                <span>View Our Work</span>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-bold text-slate-800 bg-white border-2 border-purple-200 hover:border-fcs-turquoise hover:text-fcs-purple shadow-md hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-calendar-check text-fcs-turquoise"></i>
+                                <span>Book a Discovery Call</span>
+                            </a>
+                        </div>
+
+                        <!-- Floating Key Metric Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                            <div class="animate-float flex items-center justify-center gap-3 p-4 rounded-2xl bg-white/90 border border-cyan-200/80 shadow-md shadow-cyan-500/10">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fcs-turquoise to-fcs-blue text-white flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-display font-bold text-slate-900 text-sm">48–72 hr Turnaround</p>
+                                    <p class="text-xs text-slate-500">Concept to 4K master</p>
+                                </div>
+                            </div>
+                            <div class="animate-float-delayed flex items-center justify-center gap-3 p-4 rounded-2xl bg-white/90 border border-orange-200/80 shadow-md shadow-orange-500/10">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-fcs-coral text-white flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-piggy-bank"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-display font-bold text-slate-900 text-sm">Up to 80% Cost Advantage</p>
+                                    <p class="text-xs text-slate-500">Zero crew or set rentals</p>
+                                </div>
+                            </div>
+                            <div class="animate-float flex items-center justify-center gap-3 p-4 rounded-2xl bg-white/90 border border-emerald-200/80 shadow-md shadow-emerald-500/10">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fcs-green to-fcs-turquoise text-white flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-flask"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-display font-bold text-slate-900 text-sm">Infinite A/B Variants</p>
+                                    <p class="text-xs text-slate-500">Swap hooks &amp; formats fast</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Showreel Teaser Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-20">
+                <button onclick="openShowreelModal()" class="w-full text-left group rounded-3xl p-6 sm:p-10 bg-gradient-to-r from-fcs-purple via-fuchsia-600 to-fcs-turquoise text-white shadow-2xl shadow-purple-500/20 flex flex-col md:flex-row items-center justify-between gap-6 hover:scale-[1.01] transition-all">
+                    <div class="flex items-center gap-5">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-full bg-white text-fcs-purple flex items-center justify-center text-2xl sm:text-3xl shadow-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur mb-2">2026 Official Showreel</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Watch the FCS Sight.Sound.Story Reel</h2>
+                            <p class="text-sm sm:text-base text-white/90 mt-1">Commercial AI ads, sponsored campaigns, civic infomercials &amp; original custom scores.</p>
+                        </div>
+                    </div>
+                    <span class="px-6 py-3 rounded-full bg-white/20 backdrop-blur border border-white/40 font-bold text-sm whitespace-nowrap group-hover:bg-white group-hover:text-fcs-purple transition-colors">
+                        Play Showreel <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
+                    </span>
+                </button>
+            </div>
+
+            <!-- 3 Core Pillars Snapshot -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-fcs-purple mb-3">Our Core Pillars</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Built for Speed, Sound &amp; <span class="text-gradient-vibrant">Performance</span></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <a href="#services" class="card-hover p-8 rounded-3xl bg-white border border-purple-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fcs-purple to-fcs-blue text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                                <i class="fa-solid fa-clapperboard"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">AI Ad Production</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Commercial-grade 15s–45s video ads, product promos, and 9:16 social reels crafted without logistical delays.</p>
+                        </div>
+                        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-fcs-purple">Explore Services <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                    </a>
+
+                    <a href="#services" class="card-hover p-8 rounded-3xl bg-white border border-amber-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-fcs-coral text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Original &amp; AI Music</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Custom original scores, brand jingles, foley, and AI-enhanced sound design that give every frame emotional weight.</p>
+                        </div>
+                        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-fcs-coral">Explore Audio Craft <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                    </a>
+
+                    <a href="#services" class="card-hover p-8 rounded-3xl bg-white border border-emerald-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fcs-green to-fcs-turquoise text-white flex items-center justify-center text-2xl mb-5 shadow-md">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Rapid A/B Variants</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Swap opening hooks, backdrops, languages, and CTAs quickly to test more creatives and lower your acquisition cost.</p>
+                        </div>
+                        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-fcs-green">See Our Process <i class="fa-solid fa-arrow-right text-xs"></i></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Selected Portfolio Preview -->
+            <div class="bg-white py-20 border-y border-purple-100/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 mb-2">Selected Work</span>
+                            <h2 class="font-display font-extrabold text-3xl text-slate-900">Featured <span class="text-fcs-purple">Case Studies</span></h2>
+                        </div>
+                        <a href="#work" class="inline-flex items-center gap-2 text-sm font-bold text-fcs-purple hover:underline">
+                            View Full Portfolio (7 Ads) <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div id="homePreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trusted By Real Clients Band -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <p class="text-center text-xs font-bold uppercase tracking-[0.22em] text-slate-400 mb-8">Trusted By Brands &amp; Organizations</p>
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-amber-200 font-display font-extrabold text-amber-600 shadow-sm">RangaMitra Arts</span>
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-emerald-200 font-display font-bold text-emerald-700 text-sm shadow-sm">Bangalore Cyber Crime Police</span>
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-purple-200 font-display font-bold text-fcs-purple text-sm shadow-sm">School of AI Films (Mumbai)</span>
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-cyan-200 font-display font-bold text-cyan-700 text-sm shadow-sm">Javaji Homeopathy</span>
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-rose-200 font-display font-extrabold text-slate-800 shadow-sm">Mohini Store</span>
+                    <span class="px-5 py-2.5 rounded-2xl bg-white border border-blue-200 font-display font-bold text-fcs-blue text-sm shadow-sm">Avenew Real Estate</span>
+                </div>
+            </div>
+
+            <!-- Bottom CTA Banner -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+                <div class="rounded-[2.5rem] p-8 sm:p-14 bg-gradient-to-br from-purple-100 via-orange-50 to-cyan-100 border border-purple-200 text-center shadow-lg">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">Ready to Save <span class="text-gradient-vibrant">25% as a Founding Client?</span></h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto mb-8">Lock in our launch offer across Spark, Flare, and Blaze packages and launch your next campaign in under 72 hours.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#pricing" class="px-8 py-4 rounded-full font-bold text-white bg-gradient-to-r from-fcs-purple via-fuchsia-500 to-fcs-coral shadow-lg hover:-translate-y-0.5 transition-all">Explore Packages</a>
+                        <a href="#contact" class="px-8 py-4 rounded-full font-bold text-slate-800 bg-white border border-purple-200 hover:border-fcs-purple shadow-sm hover:-translate-y-0.5 transition-all">Start a Project</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 2: WORK / PORTFOLIO (#work)
+             ========================================= -->
+        <section id="page-work" class="page-view bg-mesh-light py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-3">Our Portfolio</span>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 mb-4">Stories Crafted with <span class="text-gradient-vibrant">Sight, Sound &amp; AI</span></h1>
+                    <p class="text-slate-600 text-lg">Click any project card to watch the ad on YouTube and explore the campaign brief &amp; workflow.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="portfolioFilters">
+                    <button onclick="filterPortfolio('all', this)" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-fcs-purple to-fcs-blue text-white shadow-md transition-all">All (7)</button>
+                    <button onclick="filterPortfolio('sponsored', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-fcs-purple hover:text-fcs-purple transition-all">Sponsored Client Work (2)</button>
+                    <button onclick="filterPortfolio('concept', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-fcs-purple hover:text-fcs-purple transition-all">Concept Ads (5)</button>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolioGrid">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 3: SERVICES & PROCESS (#services)
+             ========================================= -->
+        <section id="page-services" class="page-view bg-white py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 mb-3">Services &amp; Process</span>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 mb-4">Full-Stack <span class="text-gradient-vibrant">AI Creative Studio</span></h1>
+                    <p class="text-slate-600 text-lg">Everything modern D2C brands and global teams need to ship studio-grade video and audio at startup speed.</p>
+                </div>
+
+                <!-- Capabilities Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+                    <div class="card-hover p-7 rounded-3xl bg-purple-50/50 border border-purple-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fcs-purple to-indigo-500 text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-clapperboard"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Commercial Video Ads</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">High-converting 15s–45s digital commercials for Meta, YouTube, and OTT with dramatic lighting and cinematic pacing.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-orange-50/50 border border-orange-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-fcs-coral text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">9:16 Social Reels</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Thumb-stopping vertical reels engineered for Instagram, YouTube Shorts, and performance testing with crisp 3-second hooks.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-cyan-50/50 border border-cyan-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fcs-turquoise to-fcs-blue text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-cube"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Product Demos &amp; Promos</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Clean visual explainers, brand stories, and launch teasers built to elevate B2B and D2C product lines.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-rose-50/50 border border-rose-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fcs-coral to-fcs-red text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Public Awareness Infomercials</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Character-led civic and educational campaigns designed to make critical public messages memorable and shareable.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-indigo-50/50 border border-indigo-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-fcs-purple text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-film"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Previsualisations (Pre-viz)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">AI-powered concept animatics, pitch decks, and shot-by-shot visualisations to help directors and brands validate big ideas before full production.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-fuchsia-50/50 border border-fuchsia-200/70">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-fcs-coral text-white flex items-center justify-center text-2xl mb-5 shadow-md"><i class="fa-solid fa-compact-disc"></i></div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Music Videos &amp; Visualizers</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Narrative-driven AI music videos, lyric films, and beat-synced visualizers that give independent artists and labels a cinematic edge.</p>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-sky-50/50 border border-sky-200/70 md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 rounded-2xl bg-gradient-to-br from-fcs-blue to-fcs-purple text-white flex items-center justify-center text-2xl shadow-md"><i class="fa-solid fa-masks-theater"></i></div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Short Films, Micro Dramas &amp; Animations</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Story-driven short films, binge-worthy micro dramas (in any aspect ratio), and 2D/3D-style AI animations crafted with consistent characters, emotional pacing, and cinema-grade polish.</p>
+                        </div>
+                    </div>
+                    <div class="card-hover p-7 rounded-3xl bg-emerald-50/50 border border-emerald-200/70 md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 rounded-2xl bg-gradient-to-br from-fcs-green to-fcs-turquoise text-white flex items-center justify-center text-2xl shadow-md"><i class="fa-solid fa-sliders"></i></div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Original &amp; AI Music Composition / Sound Design</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Bespoke original compositions fused with AI soundscapes, foley, voiceovers, and broadcast mixing—giving your brand an unforgettable sonic identity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive AI vs Traditional Comparison Table -->
+                <div class="mb-20">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <h2 class="font-display font-extrabold text-3xl text-slate-900 mb-2">AI Studio vs. <span class="text-fcs-purple">Traditional Shoot</span></h2>
+                        <p class="text-sm text-slate-600">See how Flamboyant Creative Studio replaces legacy bottlenecks with creative agility.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-3xl border border-purple-200/80 shadow-lg bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-purple-50 via-cyan-50 to-emerald-50 border-b border-purple-100">
+                                    <th class="p-5 font-display font-bold text-slate-900 text-sm">Comparison Metric</th>
+                                    <th class="p-5 font-display font-bold text-fcs-red text-sm">Traditional Production</th>
+                                    <th class="p-5 font-display font-bold text-fcs-purple text-sm">Flamboyant AI Workflow</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-900">Turnaround Time</td>
+                                    <td class="p-5 text-slate-600"><i class="fa-solid fa-xmark text-fcs-red mr-2"></i>3–6 weeks (casting, shoots, edits)</td>
+                                    <td class="p-5 text-slate-900 font-semibold bg-emerald-50/30"><i class="fa-solid fa-check text-fcs-green mr-2"></i>48–72 hours from script lock</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-900">Production Cost</td>
+                                    <td class="p-5 text-slate-600"><i class="fa-solid fa-xmark text-fcs-red mr-2"></i>₹5L – ₹25L+ per campaign</td>
+                                    <td class="p-5 text-slate-900 font-semibold bg-emerald-50/30"><i class="fa-solid fa-check text-fcs-green mr-2"></i>Up to 80% lower (starting ₹22,500*)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-900">Shoot Logistics</td>
+                                    <td class="p-5 text-slate-600"><i class="fa-solid fa-xmark text-fcs-red mr-2"></i>Studios, crews, travel &amp; weather risks</td>
+                                    <td class="p-5 text-slate-900 font-semibold bg-emerald-50/30"><i class="fa-solid fa-check text-fcs-green mr-2"></i>Zero shoot logistics — limitless worlds</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-900">A/B Testing Variants</td>
+                                    <td class="p-5 text-slate-600"><i class="fa-solid fa-xmark text-fcs-red mr-2"></i>Expensive reshoots required</td>
+                                    <td class="p-5 text-slate-900 font-semibold bg-emerald-50/30"><i class="fa-solid fa-check text-fcs-green mr-2"></i>Rapid hook, copy &amp; ratio variants</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-900">Music &amp; Sound</td>
+                                    <td class="p-5 text-slate-600"><i class="fa-solid fa-xmark text-fcs-red mr-2"></i>Generic stock library tracks</td>
+                                    <td class="p-5 text-slate-900 font-semibold bg-emerald-50/30"><i class="fa-solid fa-check text-fcs-green mr-2"></i>Custom original + AI sound design</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4-Step Production Process Timeline -->
+                <div class="rounded-[2.5rem] bg-mesh-light p-8 sm:p-12 border border-purple-100">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-fcs-purple mb-3">How We Work</span>
+                        <h2 class="font-display font-extrabold text-3xl text-slate-900">Our 4-Step Production Process</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="p-6 rounded-3xl bg-white border border-cyan-200/80 shadow-sm relative">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-fcs-turquoise to-fcs-blue text-white font-display font-extrabold text-sm mb-4">01</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Script &amp; Storyboard</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">We sharpen your hook, narrative arc, and frame-by-frame visual direction tailored to your target audience.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-sm relative">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-fcs-purple to-fuchsia-500 text-white font-display font-extrabold text-sm mb-4">02</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">AI Visual &amp; Character Gen</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Consistent characters, luxury product scenes, and kinetic motion generated across multi-model AI pipelines.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white border border-amber-200/80 shadow-sm relative">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-fcs-coral text-white font-display font-extrabold text-sm mb-4">03</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Original Music &amp; Sound</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Custom original scores, expressive voiceovers, and crisp foley synced tightly to every visual cut.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white border border-emerald-200/80 shadow-sm relative">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-fcs-green to-fcs-turquoise text-white font-display font-extrabold text-sm mb-4">04</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Final Cut &amp; A/B Variants</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Broadcast-ready 4K masters in 9:16 &amp; 16:9 plus optional hook variants ready to launch and test.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 4: PRICING & PACKAGES (#pricing)
+             ========================================= -->
+        <section id="page-pricing" class="page-view bg-gradient-to-b from-purple-50/60 via-white to-cyan-50/40 py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Offer Banner -->
+                <div class="mb-12 rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-fcs-purple via-fuchsia-600 to-amber-500 text-white shadow-xl shadow-purple-500/20 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center md:text-left">
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl flex-shrink-0">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-amber-200">Founding Roster Special</p>
+                            <h2 class="font-display font-extrabold text-xl sm:text-2xl">25% Founding-Client Offer</h2>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base text-white/95 text-center md:text-right max-w-md">
+                        Toggle below to preview live discounted pricing across Spark, Flare, and Blaze.
+                    </p>
+                </div>
+
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 mb-3">Pricing &amp; <span class="text-gradient-vibrant">Packages</span></h1>
+                    <p class="text-slate-600 mb-7">Transparent studio pricing engineered for ambitious D2C and global marketing teams.</p>
+
+                    <div class="inline-flex items-center p-1.5 rounded-full bg-white border border-purple-200 shadow-sm">
+                        <button id="toggleStandard" onclick="setPricingMode('standard')" class="px-5 py-2.5 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+                            Regular Rates
+                        </button>
+                        <button id="toggleFounding" onclick="setPricingMode('founding')" class="px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-gradient-to-r from-fcs-purple to-fcs-coral text-white shadow-md">
+                            Founding Offer (25% Off)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Vertical Package Columns (Side-by-side at md: and up) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-12">
+                    <!-- Spark -->
+                    <div class="card-hover rounded-3xl bg-white border border-cyan-200/80 p-7 lg:p-8 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800 uppercase">Starter</span>
+                                <i class="fa-solid fa-bolt text-2xl text-fcs-turquoise"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-slate-900">Spark</h3>
+                            <p class="text-sm text-slate-500 mt-1 mb-6">Crisp 15s social ads, product promos &amp; quick concept tests.</p>
+                            <div class="mb-6 pb-6 border-b border-slate-100">
+                                <p id="sparkStrike" class="text-xs font-semibold text-slate-400 line-through h-4">₹30,000</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1">Starting at</p>
+                                <p id="sparkPrice" class="font-display font-extrabold text-3xl text-slate-900">₹22,500</p>
+                                <span id="sparkBadge" class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Save ₹7,500 (25% Off)</span>
+                                <p class="text-[11px] text-slate-400 mt-2">Final quote tailored to ad length &amp; complexity.</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-turquoise"></i> 15s AI Commercial / Social Ad</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-turquoise"></i> 1 creative concept &amp; script</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-turquoise"></i> Any 1 aspect ratio (9:16, 1:1, or 16:9)</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-turquoise"></i> AI voiceover &amp; SFX sync</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-turquoise"></i> 48–72 hr turnaround</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackageAndNavigate('Spark')" class="w-full py-3.5 rounded-full font-bold text-sm text-fcs-purple bg-purple-50 border border-purple-200 hover:bg-fcs-purple hover:text-white transition-all">Select Spark</button>
+                    </div>
+
+                    <!-- Flare (Recommended) -->
+                    <div class="card-hover rounded-3xl bg-white border-2 border-fcs-purple p-7 lg:p-8 shadow-2xl shadow-purple-500/15 relative flex flex-col justify-between md:-mt-4 md:mb-4">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-gradient-to-r from-fcs-purple via-fuchsia-500 to-fcs-coral text-white text-xs font-extrabold uppercase tracking-wider shadow-lg whitespace-nowrap">
+                            <i class="fa-solid fa-crown mr-1"></i> Recommended
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4 mt-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-fcs-purple uppercase">Most Popular</span>
+                                <i class="fa-solid fa-wand-sparkles text-2xl text-fcs-coral"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-slate-900">Flare</h3>
+                            <p class="text-sm text-slate-500 mt-1 mb-6">Full-funnel campaign ad with A/B variants &amp; custom audio.</p>
+                            <div class="mb-6 pb-6 border-b border-purple-100">
+                                <p id="flareStrike" class="text-xs font-semibold text-slate-400 line-through h-4">₹45,000</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1">Starting at</p>
+                                <p id="flarePrice" class="font-display font-extrabold text-3xl text-gradient-vibrant">₹33,750</p>
+                                <span id="flareBadge" class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Save ₹11,250 (25% Off)</span>
+                                <p class="text-[11px] text-slate-400 mt-2">Final quote tailored to ad length &amp; complexity.</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-purple"></i> 20–45s Full-Funnel Campaign Ad</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-purple"></i> 2 A/B testing hook variants</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-purple"></i> Original / AI custom music score</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-purple"></i> Any 2 aspect ratios + 1 Cutdown</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-purple"></i> 2 revision rounds included</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackageAndNavigate('Flare (Recommended)')" class="w-full py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-fcs-purple via-fuchsia-500 to-fcs-coral shadow-lg shadow-purple-500/25 hover:opacity-95 transition-all">Select Flare</button>
+                    </div>
+
+                    <!-- Blaze -->
+                    <div class="card-hover rounded-3xl bg-white border border-emerald-200/80 p-7 lg:p-8 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 uppercase">Flagship</span>
+                                <i class="fa-solid fa-fire text-2xl text-fcs-green"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-slate-900">Blaze</h3>
+                            <p class="text-sm text-slate-500 mt-1 mb-6">Multi-asset brand launch with story-driven flagship film.</p>
+                            <div class="mb-6 pb-6 border-b border-slate-100">
+                                <p id="blazeStrike" class="text-xs font-semibold text-slate-400 line-through h-4">₹75,000</p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1">Starting at</p>
+                                <p id="blazePrice" class="font-display font-extrabold text-3xl text-slate-900">₹56,250</p>
+                                <span id="blazeBadge" class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Save ₹18,750 (25% Off)</span>
+                                <p class="text-[11px] text-slate-400 mt-2">Final quote tailored to ad length &amp; complexity.</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-green"></i> Flagship brand film + 2–3 Cutdowns</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-green"></i> Multiple hooks &amp; A/B variants</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-green"></i> Bespoke sonic identity &amp; mixing</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-green"></i> All 3 aspect ratios (9:16, 1:1, 16:9)</li>
+                                <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-fcs-green"></i> Priority 48 hr delivery &amp; support</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackageAndNavigate('Blaze')" class="w-full py-3.5 rounded-full font-bold text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-fcs-green hover:text-white transition-all">Select Blaze</button>
+                    </div>
+                </div>
+
+                <!-- Monthly Creative Retainer Callout -->
+                <div class="mb-20 rounded-3xl bg-white border border-purple-200/80 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-fcs-purple mb-2">For Growing D2C Brands</span>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Need 4–6 ad creatives every month?</h3>
+                        <p class="text-sm text-slate-600 mt-1">Ask about our custom <strong>Monthly Creative Retainer</strong> for continuous testing and priority studio capacity.</p>
+                    </div>
+                    <button onclick="selectPackageAndNavigate('Custom')" class="px-6 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-fcs-purple to-fcs-blue shadow-md whitespace-nowrap hover:-translate-y-0.5 transition-all">Inquire About Retainer</button>
+                </div>
+
+                <!-- Package Comparison Checklist -->
+                <div class="mb-20">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-center text-slate-900 mb-8">Package Comparison Checklist</h2>
+                    <div class="overflow-x-auto rounded-3xl border border-purple-200/80 bg-white shadow-md">
+                        <table class="w-full text-sm text-left">
+                            <thead>
+                                <tr class="bg-purple-50/70 border-b border-purple-100">
+                                    <th class="p-4 sm:p-5 font-display font-bold text-slate-900">Deliverable / Feature</th>
+                                    <th class="p-4 sm:p-5 text-center font-display font-bold text-cyan-800">Spark</th>
+                                    <th class="p-4 sm:p-5 text-center font-display font-bold text-fcs-purple">Flare</th>
+                                    <th class="p-4 sm:p-5 text-center font-display font-bold text-emerald-700">Blaze</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-4 font-medium text-slate-700">Scriptwriting &amp; Storyboarding</td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td></tr>
+                                <tr><td class="p-4 font-medium text-slate-700">A/B Hook Variants</td><td class="p-4 text-center text-slate-300">&mdash;</td><td class="p-4 text-center font-semibold text-slate-900">2 Variants</td><td class="p-4 text-center font-semibold text-slate-900">3+ Variants</td></tr>
+                                <tr><td class="p-4 font-medium text-slate-700">Custom Original / AI Score</td><td class="p-4 text-center text-xs text-slate-500">AI Sync</td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i> Full Identity</td></tr>
+                                <tr><td class="p-4 font-medium text-slate-700">Aspect Ratios Included <span class="block text-[11px] font-normal text-slate-400">(Client chooses from 9:16, 1:1, 16:9)</span></td><td class="p-4 text-center text-xs font-semibold text-slate-700">Any 1 of 3</td><td class="p-4 text-center text-xs font-semibold text-slate-900">Any 2 of 3</td><td class="p-4 text-center text-xs font-semibold text-emerald-700">All 3 (9:16, 1:1, 16:9)</td></tr>
+                                <tr><td class="p-4 font-medium text-slate-700">Short Cutdowns <span class="block text-[11px] font-normal text-slate-400">(Teaser clips pulled from the main film)</span></td><td class="p-4 text-center text-slate-300">&mdash;</td><td class="p-4 text-center text-xs font-semibold text-slate-900">1 Cutdown</td><td class="p-4 text-center text-xs font-semibold text-emerald-700">2–3 Cutdowns</td></tr>
+                                <tr><td class="p-4 font-medium text-slate-700">Commercial Usage Rights</td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td><td class="p-4 text-center text-fcs-green"><i class="fa-solid fa-check"></i></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-center text-slate-900 mb-8">Frequently Asked Questions</h2>
+                    <div class="space-y-3" id="faqContainer">
+                        <div class="faq-item rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-slate-900">
+                                <span>Do we get full commercial usage rights for the ads and music?</span>
+                                <i class="fa-solid fa-chevron-down faq-icon text-fcs-purple transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+                                <p class="pb-5">Yes! Upon final delivery and payment, your brand receives full commercial digital usage rights for the delivered video ads, cutdowns, and custom original audio across paid social, YouTube, website, and OTT.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-slate-900">
+                                <span>How many revision rounds are included?</span>
+                                <i class="fa-solid fa-chevron-down faq-icon text-fcs-purple transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+                                <p class="pb-5">Spark includes 1 consolidated revision round; Flare includes 2 revision rounds; Blaze includes 3 rounds. Because our workflow is AI-powered, tweaks to pacing, hooks, or audio happen rapidly.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-slate-900">
+                                <span>Is the 48–72 hour turnaround realistic for D2C launches?</span>
+                                <i class="fa-solid fa-chevron-down faq-icon text-fcs-purple transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+                                <p class="pb-5">Yes! Once we approve the script and storyboard together, we deliver the first full cut with music and voiceover within 48–72 hours—ideal for festive sales, product drops, and performance sprints.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-slate-900">
+                                <span>Is the music original or stock?</span>
+                                <i class="fa-solid fa-chevron-down faq-icon text-fcs-purple transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+                                <p class="pb-5">We compose custom original scores and blend them with AI-assisted sound design and foley, so your campaign has zero copyright strikes and a distinct sonic signature.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 5: ABOUT (#about)
+             ========================================= -->
+        <section id="page-about" class="page-view bg-mesh-light py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-fcs-purple mb-3">Our Story</span>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 mb-4">Where Product Strategy Meets <span class="text-gradient-vibrant">Cinema &amp; Sound</span></h1>
+                </div>
+
+                <div class="rounded-[2.5rem] bg-white border border-purple-200/70 p-8 sm:p-12 shadow-xl shadow-purple-500/5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-2 bg-gradient-to-tr from-fcs-purple via-fcs-coral to-fcs-turquoise shadow-xl mb-5">
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-indigo-900 via-purple-800 to-cyan-900 flex flex-col items-center justify-center text-white">
+                                <span class="font-display font-extrabold text-4xl tracking-tight">YKS</span>
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-amber-300 mt-1">Founder &bull; Director</span>
+                            </div>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900">Yogesh Kumar Singh</h2>
+                        <p class="text-sm font-semibold text-fcs-purple">Founder &amp; Director, FCS</p>
+                        <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-fcs-coral mr-1"></i>Whitefield, Bengaluru</p>
+                    </div>
+                    <div class="lg:col-span-8 space-y-5">
+                        <p class="text-slate-700 leading-relaxed text-base">
+                            Flamboyant Creative Studio was founded by <strong class="text-slate-900">Yogesh Kumar Singh</strong>—an <strong class="text-slate-900">IIM Bangalore alumnus</strong>, former <strong class="text-slate-900">Group Product Manager at Atlassian</strong>, music composer, and AI filmmaker based in Bengaluru.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Our mission is simple: blend <strong class="text-slate-900">Indian D2C storytelling agility</strong> with <strong class="text-slate-900">cinema-grade AI visuals</strong> and <strong class="text-slate-900">original music composition</strong>. Instead of choosing between speed, cost, and craft, ambitious brands finally get all three in one studio.
+                        </p>
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <span class="px-4 py-2 rounded-full text-xs font-bold bg-purple-50 border border-purple-200 text-fcs-purple"><i class="fa-solid fa-wand-sparkles mr-1.5"></i>AI Filmmaking</span>
+                            <span class="px-4 py-2 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-amber-700"><i class="fa-solid fa-music mr-1.5"></i>Original Score &amp; Sound Design</span>
+                            <span class="px-4 py-2 rounded-full text-xs font-bold bg-cyan-50 border border-cyan-200 text-cyan-700"><i class="fa-solid fa-pen-nib mr-1.5"></i>Scriptwriting &amp; Storyboarding</span>
+                            <span class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700"><i class="fa-solid fa-bolt mr-1.5"></i>Rapid D2C Localization</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credentials Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-7 rounded-3xl bg-white border border-purple-100 shadow-sm text-center">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-100 text-fcs-purple flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="font-display font-bold text-slate-900 mb-1">IIM Bangalore Alumnus</h3>
+                        <p class="text-xs text-slate-600">Deep grounding in brand positioning, consumer psychology &amp; business ROI.</p>
+                    </div>
+                    <div class="p-7 rounded-3xl bg-white border border-blue-100 shadow-sm text-center">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-fcs-blue flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 class="font-display font-bold text-slate-900 mb-1">Ex-Group PM, Atlassian</h3>
+                        <p class="text-xs text-slate-600">Product-grade iteration speed, A/B experimentation &amp; transparent execution.</p>
+                    </div>
+                    <div class="p-7 rounded-3xl bg-white border border-emerald-100 shadow-sm text-center">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 text-fcs-green flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-headphones"></i></div>
+                        <h3 class="font-display font-bold text-slate-900 mb-1">Composer &amp; AI Director</h3>
+                        <p class="text-xs text-slate-600">Original music composition fused with next-generation generative cinema.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             PAGE 6: CONTACT (#contact)
+             ========================================= -->
+        <section id="page-contact" class="page-view bg-gradient-to-br from-purple-50 via-white to-cyan-50 py-14 sm:py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <!-- Page Header -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-fcs-coral mb-3">Contact Us</span>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 mb-3">Let’s Build Your Next <span class="text-gradient-vibrant">Big Story</span></h1>
+                    <p class="text-slate-600">Share your brief below and we’ll respond with creative direction and a tailored quote.</p>
+                    <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-fcs-green animate-ping"></span>
+                        Replies within 24 hours
+                    </div>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="rounded-3xl bg-white border border-purple-200/80 shadow-xl shadow-purple-500/10 p-6 sm:p-10">
+                    <div class="mb-7 pb-5 border-b border-purple-100">
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900">Send Us Your Project Brief</h2>
+                        <p class="text-sm text-slate-500 mt-1">Tell us a bit about your brand, campaign goal, and timeline.</p>
+                    </div>
+                    <form id="inquiryForm" name="contact" method="POST" data-netlify="true" class="space-y-5">
+                        <input type="hidden" name="form-name" value="contact">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Your Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. Rohan Mehta" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-fcs-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="brand" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Brand / Company *</label>
+                                <input type="text" id="brand" name="brand" required placeholder="e.g. Aura Skincare" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-fcs-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="you@brand.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-fcs-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="projectType" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Project Type</label>
+                                <select id="projectType" name="projectType" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-fcs-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm bg-white">
+                                    <option>Commercial Video Ad / D2C Campaign</option>
+                                    <option>9:16 Social Reel / Performance Hooks</option>
+                                    <option>Product Demo / Brand Promo</option>
+                                    <option>Public Awareness Infomercial</option>
+                                    <option>Short Film / Micro Drama / Animation</option>
+                                    <option>Previsualisation (Pre-viz / Animatic)</option>
+                                    <option>Music Video / Original Score</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="brief" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Your Query or Project Brief *</label>
+                            <textarea id="brief" name="brief" rows="4" required placeholder="Tell us about your product, goal, timeline, or vibe..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-fcs-purple focus:ring-2 focus:ring-purple-200 outline-none text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-fcs-purple via-fuchsia-500 to-fcs-coral shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all">
+                            Send Inquiry <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+
+                    <div id="formSuccess" class="hidden mt-4 p-8 rounded-2xl bg-gradient-to-r from-emerald-50 to-cyan-50 border border-emerald-200 text-center animate-[pageEnter_0.35s_ease-out]">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-fcs-green text-white flex items-center justify-center text-2xl shadow-md">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Inquiry Received!</h3>
+                        <p id="formSuccessText" class="text-sm text-slate-600 mb-5"></p>
+                        <button onclick="resetForm()" class="px-5 py-2.5 rounded-full text-xs font-bold text-fcs-purple bg-white border border-purple-200 hover:bg-purple-50 transition-colors">Submit Another Brief</button>
+                    </div>
+                </div>
+
+                <!-- Compact Direct Contact Grid (Below Form) -->
+                <div class="space-y-4">
+                    <p class="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Or Reach Us Directly</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <div class="w-9 h-9 rounded-xl bg-purple-100 text-fcs-purple flex items-center justify-center text-base mb-2"><i class="fa-solid fa-location-dot"></i></div>
+                            <p class="font-display font-bold text-slate-900 text-xs">Bengaluru Studio</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Whitefield, Bengaluru</p>
+                        </div>
+                        <a href="https://wa.me/919449821886?text=Hi%20Flamboyant%20Creative%20Studio!" target="_blank" rel="noopener" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-emerald-200/80 hover:border-fcs-green hover:-translate-y-0.5 shadow-sm transition-all">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-fcs-green flex items-center justify-center text-lg mb-2"><i class="fa-brands fa-whatsapp"></i></div>
+                            <p class="font-display font-bold text-slate-900 text-xs">WhatsApp</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">+91-9449821886</p>
+                        </a>
+                        <a href="mailto:studio@flamboyantcreative.com" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-purple-200/80 hover:border-fcs-purple hover:-translate-y-0.5 shadow-sm transition-all">
+                            <div class="w-9 h-9 rounded-xl bg-purple-100 text-fcs-purple flex items-center justify-center text-base mb-2"><i class="fa-solid fa-envelope"></i></div>
+                            <p class="font-display font-bold text-slate-900 text-xs">Email</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5 break-all">studio@flamboyantcreative.com</p>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-blue-200/80 hover:border-fcs-blue hover:-translate-y-0.5 shadow-sm transition-all">
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-fcs-blue flex items-center justify-center text-lg mb-2"><i class="fa-brands fa-linkedin-in"></i></div>
+                            <p class="font-display font-bold text-slate-900 text-xs">LinkedIn</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Flamboyant Creative Studio</p>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-pink-200/80 hover:border-fcs-coral hover:-translate-y-0.5 shadow-sm transition-all sm:col-span-2 lg:col-span-1">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-100 via-rose-100 to-purple-100 text-fcs-coral flex items-center justify-center text-lg mb-2"><i class="fa-brands fa-instagram"></i></div>
+                            <p class="font-display font-bold text-slate-900 text-xs">Instagram</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">@flamboyantcreativestudio</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-purple-100 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <a href="#home" class="flex items-center gap-3">
+                <img src="FCSLogo_signature_HD.png" alt="Flamboyant Creative Studio" class="h-9 w-auto object-contain">
+                <div>
+                    <p class="font-display font-extrabold text-slate-900 leading-none">Flamboyant Creative Studio</p>
+                    <p class="text-[11px] font-bold tracking-widest text-fcs-purple uppercase mt-1">Sight.Sound.Story</p>
+                </div>
+            </a>
+
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-fcs-purple">Home</a>
+                <a href="#work" class="hover:text-fcs-purple">Work</a>
+                <a href="#services" class="hover:text-fcs-purple">Services</a>
+                <a href="#pricing" class="hover:text-fcs-purple">Pricing</a>
+                <a href="#about" class="hover:text-fcs-purple">About</a>
+                <a href="#contact" class="hover:text-fcs-purple">Contact</a>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center md:text-right">
+                &copy; 2026 Flamboyant Creative Studio. Bengaluru, India.
+            </p>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="portfolioModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this) closePortfolioModal()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-100 max-h-[90vh] flex flex-col">
+            <div class="relative h-56 sm:h-64 bg-slate-900 flex-shrink-0 overflow-hidden">
+                <img id="modalThumb" src="" alt="" class="w-full h-full object-cover opacity-85">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <button onclick="closePortfolioModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-colors" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <a id="modalYoutubeBtn" href="#" target="_blank" rel="noopener" class="absolute inset-0 flex items-center justify-center group">
+                    <div class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl shadow-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                </a>
+                <div class="absolute bottom-4 left-6 right-6 text-white">
+                    <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/25 backdrop-blur mb-2"></span>
+                    <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight"></h3>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <p id="modalSubtitle" class="text-sm font-medium text-slate-600"></p>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-fcs-purple mb-1.5">Project Details</h4>
+                    <p id="modalBrief" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="modalSpecs"></div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <a id="modalWatchLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline">
+                        <i class="fa-brands fa-youtube text-lg"></i> Watch on YouTube
+                    </a>
+                    <div class="flex gap-2">
+                        <button onclick="closePortfolioModal()" class="px-5 py-2.5 rounded-full text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Close</button>
+                        <a href="#contact" onclick="closePortfolioModal()" class="px-6 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-fcs-purple to-fcs-coral shadow-md">Build Similar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOWREEL TEASER MODAL -->
+    <div id="showreelModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this) closeShowreelModal()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-purple-200">
+            <div class="p-5 bg-gradient-to-r from-fcs-purple via-fuchsia-600 to-fcs-turquoise text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-film text-xl"></i>
+                    <span class="font-display font-bold">FCS 2026 Official Showreel</span>
+                </div>
+                <button onclick="closeShowreelModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center" aria-label="Close showreel">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative aspect-video bg-slate-900 overflow-hidden">
+                <img src="https://img.youtube.com/vi/F5-DbeMdJtM/hqdefault.jpg" alt="FCS 2026 Showreel" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col items-center justify-center text-white text-center p-6">
+                    <a href="https://www.youtube.com/watch?v=F5-DbeMdJtM" target="_blank" rel="noopener" class="w-20 h-20 mb-4 rounded-full bg-red-600 hover:bg-red-500 flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-all">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </a>
+                    <h3 class="font-display font-extrabold text-2xl mb-2">Sight.Sound.Story &mdash; Showreel</h3>
+                    <p class="text-sm text-white/85 max-w-md mb-5">Commercial AI ads, brand campaigns, and original scores by Flamboyant Creative Studio.</p>
+                    <a href="https://www.youtube.com/watch?v=F5-DbeMdJtM" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-white text-fcs-purple hover:bg-purple-50 transition-colors">
+                        <i class="fa-brands fa-youtube text-red-600 text-lg"></i> Watch on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================
+        // PURE JS STATE-BASED ROUTER
+        // ===========================
+        const validRoutes = ['home', 'work', 'services', 'pricing', 'about', 'contact'];
+
+        function navigateTo(pageName, options = {}) {
+            const route = validRoutes.includes(pageName) ? pageName : 'home';
+
+            if (options && options.package) {
+                preselectPackage(options.package);
+            }
+
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.remove('active');
+            });
+            const activePage = document.getElementById(`page-${route}`);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const targetRoute = link.dataset.route || (link.getAttribute('href') || '').replace('#', '').toLowerCase();
+                if (targetRoute === route) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            try {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            const anchor = e.target.closest('a[href^="#"]');
+            if (!anchor) return;
+            const rawTarget = (anchor.getAttribute('href') || '').replace('#', '').toLowerCase();
+            if (validRoutes.includes(rawTarget)) {
+                e.preventDefault();
+                navigateTo(rawTarget);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomePreview();
+            renderPortfolio('all');
+            navigateTo('home');
+        });
+
+        // ===========================
+        // PORTFOLIO DATA (7 Real YouTube Ads — SABIC Removed)
+        // ===========================
+        const portfolioProjects = [
+            {
+                id: 'rangamitra',
+                videoId: '_RL_qDq7NWc',
+                category: 'sponsored',
+                categoryLabel: 'Sponsored Client',
+                title: 'Rangamitra Arts Coloring Books',
+                subtitle: 'Vibrant sponsored brand promo for Rangamitra Arts',
+                brief: 'Official sponsored commercial film showcasing Rangamitra Arts coloring books with warm storytelling, lively pacing, and custom sound design.',
+                specs: ['Sponsored', 'Brand Promo', 'Original Sound']
+            },
+            {
+                id: 'cyber-crime',
+                videoId: '5mrihJuLnGY',
+                category: 'sponsored',
+                categoryLabel: 'Sponsored Client',
+                title: 'Bangalore Cyber Crime Police',
+                subtitle: 'Public awareness infomercial on online safety',
+                brief: 'Official civic awareness campaign created for Bangalore Cyber Crime Police to help citizens spot and prevent digital scams through memorable visual storytelling.',
+                specs: ['Sponsored', 'Public Awareness', 'Civic Campaign']
+            },
+            {
+                id: 'lapis-bard',
+                videoId: 's6BKkpLj8bo',
+                category: 'concept',
+                categoryLabel: 'Concept Ad (Unofficial)',
+                title: 'Lapis Bard Pens',
+                subtitle: 'Luxury stationery spec commercial',
+                brief: 'An unofficial concept ad exploring refined craftsmanship, dramatic macro lighting, and crisp audio polish for Lapis Bard writing instruments.',
+                specs: ['Unofficial Concept', 'Luxury', 'AI Cinema']
+            },
+            {
+                id: 'trek-domane',
+                videoId: '2_fQ8VNn6XI',
+                category: 'concept',
+                categoryLabel: 'Concept Ad (Unofficial)',
+                title: 'Trek Domane Bikes',
+                subtitle: 'High-energy road cycling concept film',
+                brief: 'An unofficial concept commercial capturing speed, endurance, and cinematic road energy without an on-location camera crew.',
+                specs: ['Unofficial Concept', 'Sports', 'Dynamic Pacing']
+            },
+            {
+                id: 'mushaves',
+                videoId: 'SQgZ3ovZR74',
+                category: 'concept',
+                categoryLabel: 'Concept Ad (Unofficial)',
+                title: 'MusHaves Muslin Winterwear',
+                subtitle: 'Warm D2C fashion storytelling concept',
+                brief: 'A cozy, texture-forward fashion concept ad crafted for MusHaves Muslin Winterwear highlighting softness and seasonal appeal.',
+                specs: ['Unofficial Concept', 'D2C Fashion', 'Warm Grade']
+            },
+            {
+                id: 'versace',
+                videoId: 'q2tiVHMo6-s',
+                category: 'concept',
+                categoryLabel: 'Concept Ad (Unofficial)',
+                title: 'Versace Perfume',
+                subtitle: 'Opulent luxury fragrance concept spot',
+                brief: 'An unofficial spec ad blending baroque gold aesthetics, slow-motion elegance, and cinematic soundscapes for luxury fragrance storytelling.',
+                specs: ['Unofficial Concept', 'Fragrance', 'Luxury Aesthetic']
+            },
+            {
+                id: 'aura-pulse',
+                videoId: 'DDkTv-mqlrQ',
+                category: 'concept',
+                categoryLabel: 'Concept Ad (Unofficial)',
+                title: 'Aura Pulse Running Shoes',
+                subtitle: 'Kinetic sportswear concept commercial',
+                brief: 'A punchy sportswear spec ad highlighting athletic momentum, bold visual transitions, and rhythmic sound design.',
+                specs: ['Unofficial Concept', 'Footwear', 'High Energy']
+            }
+        ];
+
+        // ===========================
+        // RENDER PORTFOLIO CARDS WITH REAL YOUTUBE THUMBNAILS
+        // ===========================
+        function buildCardHTML(project) {
+            const thumbUrl = `https://img.youtube.com/vi/${project.videoId}/hqdefault.jpg`;
+            return `
+                <article onclick="openPortfolioModal('${project.id}')" class="card-hover cursor-pointer group rounded-3xl overflow-hidden bg-white border border-slate-100 shadow-sm flex flex-col">
+                    <div class="h-48 bg-slate-900 relative overflow-hidden">
+                        <img src="${thumbUrl}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10"></div>
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/50 text-white backdrop-blur-sm">${project.categoryLabel}</span>
+                            <div class="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <h3 class="font-display font-bold text-lg leading-snug drop-shadow">${project.title}</h3>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <p class="text-xs font-medium text-slate-600 mb-4">${project.subtitle}</p>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-fcs-purple group-hover:translate-x-1 transition-transform">
+                            Watch &amp; View Details <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomePreview() {
+            const container = document.getElementById('homePreviewGrid');
+            container.innerHTML = portfolioProjects.slice(0, 4).map(buildCardHTML).join('');
+        }
+
+        function renderPortfolio(filter = 'all') {
+            const grid = document.getElementById('portfolioGrid');
+            const filtered = filter === 'all'
+                ? portfolioProjects
+                : portfolioProjects.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(buildCardHTML).join('');
+        }
+
+        function filterPortfolio(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-fcs-purple hover:text-fcs-purple transition-all';
+            });
+            btnEl.className = 'filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-fcs-purple to-fcs-blue text-white shadow-md transition-all';
+            renderPortfolio(category);
+        }
+
+        // ===========================
+        // MODALS
+        // ===========================
+        function openPortfolioModal(id) {
+            const p = portfolioProjects.find(item => item.id === id);
+            if (!p) return;
+            const ytUrl = `https://www.youtube.com/watch?v=${p.videoId}`;
+            document.getElementById('modalThumb').src = `https://img.youtube.com/vi/${p.videoId}/hqdefault.jpg`;
+            document.getElementById('modalThumb').alt = p.title;
+            document.getElementById('modalYoutubeBtn').href = ytUrl;
+            document.getElementById('modalWatchLink').href = ytUrl;
+            document.getElementById('modalCategory').textContent = p.categoryLabel;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalSubtitle').textContent = p.subtitle;
+            document.getElementById('modalBrief').textContent = p.brief;
+            document.getElementById('modalSpecs').innerHTML = p.specs.map(s =>
+                `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${s}</span>`
+            ).join('');
+            document.getElementById('portfolioModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal() {
+            document.getElementById('portfolioModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function openShowreelModal() {
+            document.getElementById('showreelModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeShowreelModal() {
+            document.getElementById('showreelModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ===========================
+        // PRICING TOGGLE (25% OFFER — "Starting at" Anchor Pricing)
+        // ===========================
+        function setPricingMode(mode) {
+            const btnStd = document.getElementById('toggleStandard');
+            const btnFnd = document.getElementById('toggleFounding');
+
+            if (mode === 'founding') {
+                btnFnd.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-gradient-to-r from-fcs-purple to-fcs-coral text-white shadow-md';
+                btnStd.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+
+                document.getElementById('sparkStrike').textContent = '₹30,000';
+                document.getElementById('sparkPrice').textContent = '₹22,500';
+                document.getElementById('sparkBadge').textContent = 'Save ₹7,500 (25% Off)';
+                document.getElementById('sparkBadge').classList.remove('hidden');
+
+                document.getElementById('flareStrike').textContent = '₹45,000';
+                document.getElementById('flarePrice').textContent = '₹33,750';
+                document.getElementById('flareBadge').textContent = 'Save ₹11,250 (25% Off)';
+                document.getElementById('flareBadge').classList.remove('hidden');
+
+                document.getElementById('blazeStrike').textContent = '₹75,000';
+                document.getElementById('blazePrice').textContent = '₹56,250';
+                document.getElementById('blazeBadge').textContent = 'Save ₹18,750 (25% Off)';
+                document.getElementById('blazeBadge').classList.remove('hidden');
+            } else {
+                btnStd.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-gradient-to-r from-fcs-purple to-fcs-blue text-white shadow-md';
+                btnFnd.className = 'px-5 py-2.5 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+
+                document.getElementById('sparkStrike').textContent = '';
+                document.getElementById('sparkPrice').textContent = '₹30,000';
+                document.getElementById('sparkBadge').classList.add('hidden');
+
+                document.getElementById('flareStrike').textContent = '';
+                document.getElementById('flarePrice').textContent = '₹45,000';
+                document.getElementById('flareBadge').classList.add('hidden');
+
+                document.getElementById('blazeStrike').textContent = '';
+                document.getElementById('blazePrice').textContent = '₹75,000';
+                document.getElementById('blazeBadge').classList.add('hidden');
+            }
+        }
+
+        function preselectPackage(pkgName) {
+            const select = document.getElementById('packageSelect');
+            if (!select) return;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === pkgName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        function selectPackageAndNavigate(pkgName) {
+            navigateTo('contact', { package: pkgName });
+        }
+
+        // ===========================
+        // FAQ ACCORDION
+        // ===========================
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            item.classList.toggle('open');
+        }
+
+        // ===========================
+        // CONTACT FORM
+        // ===========================
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const brand = document.getElementById('brand').value.trim();
+
+            document.getElementById('formSuccessText').innerHTML =
+                `Thank you, <strong>${name}</strong>! Your query for <strong>${brand}</strong> has been logged. Our team will reach out within 24 hours.`;
+            this.classList.add('hidden');
+            document.getElementById('formSuccess').classList.remove('hidden');
+        });
+
+        function resetForm() {
+            document.getElementById('inquiryForm').reset();
+            document.getElementById('inquiryForm').classList.remove('hidden');
+            document.getElementById('formSuccess').classList.add('hidden');
+        }
+
+        // ===========================
+        // MOBILE MENU TOGGLE
+        // ===========================
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
